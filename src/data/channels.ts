@@ -8,14 +8,14 @@ export const YOUTUBE_CHANNELS = [
   },
   {
     id: 'UCpoAqwKvLfuauE1eg4PfApg',
-    name: 'Fla Nação VVP 2',
+    name: 'Resenha Rubro-Negra',
     subtitle: 'Canal 2 • Análises & Pós-Jogo',
     url: 'https://www.youtube.com/channel/UCpoAqwKvLfuauE1eg4PfApg',
     badge: 'CANAL 2',
   },
   {
     id: 'UC8VTCpKIhncR0A0r8vS-c8w',
-    name: 'Fla Nação VVP 3',
+    name: 'Devoção Rubro Negra',
     subtitle: 'Canal 3 • Opinião & Cortes',
     url: 'https://www.youtube.com/channel/UC8VTCpKIhncR0A0r8vS-c8w',
     badge: 'CANAL 3',

@@ -117,14 +117,6 @@ export function Header({
           </button>
 
           <button
-            onClick={onScrollToFanMode}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 border border-red-600/50 text-red-400 hover:bg-red-600 hover:text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
-          >
-            <Flame className="w-3.5 h-3.5" />
-            <span>Modo Torcedor</span>
-          </button>
-
-          <button
             onClick={onOpenAdmin}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#cc0000] hover:bg-[#a30000] text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-md shadow-red-900/30"
           >
@@ -185,16 +177,6 @@ export function Header({
               {cat}
             </button>
           ))}
-          <button
-            onClick={() => {
-              setMenuOpen(false);
-              onScrollToFanMode();
-            }}
-            className="w-full text-left px-3 py-2 rounded-md text-sm font-bold uppercase tracking-wider text-red-400 hover:bg-neutral-800 cursor-pointer flex items-center gap-2"
-          >
-            <Flame className="w-4 h-4" />
-            Modo Torcedor
-          </button>
         </div>
       )}
     </header>

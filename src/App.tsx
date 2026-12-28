@@ -3,13 +3,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ArticleModal } from './components/ArticleModal';
 import { ChannelsSection } from './components/ChannelsSection';
-import { FanModeSection } from './components/FanModeSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
-import { TorcedorHub } from './components/TorcedorHub';
 import { supabase } from './lib/supabase';
-import { Article, Category, FanComment, Poll } from './types';
+import { Article, Category } from './types';
 
 function slugify(text: string): string {
   return (
@@ -26,8 +24,6 @@ function slugify(text: string): string {
 
 export function App() {
   const [articles, setArticles] = useState<Article[]>([]);
-  const [poll, setPoll] = useState<Poll | null>(null);
-  const [comments, setComments] = useState<FanComment[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [selectedCategory, setSelectedCategory] = useState<Category>('Todas');
@@ -37,27 +33,12 @@ export function App() {
 
   const fetchData = useCallback(async () => {
     setLoading(true);
-    const [artRes, pollRes, comRes] = await Promise.all([
-      supabase
-        .from('articles')
-        .select('*')
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('polls')
-        .select('*')
-        .eq('active', true)
-        .order('created_at', { ascending: false })
-        .limit(1),
-      supabase
-        .from('fan_comments')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(30),
-    ]);
+    const { data } = await supabase
+      .from('articles')
+      .select('*')
+      .order('created_at', { ascending: false });
 
-    if (artRes.data) setArticles(artRes.data as Article[]);
-    if (pollRes.data && pollRes.data[0]) setPoll(pollRes.data[0] as Poll);
-    if (comRes.data) setComments(comRes.data as FanComment[]);
+    if (data) setArticles(data as Article[]);
     setLoading(false);
   }, []);
 
@@ -168,50 +149,6 @@ export function App() {
     }
   };
 
-  const handleVote = async (pollId: string, option: 'a' | 'b' | 'c') => {
-    if (!poll) return;
-    const field =
-      option === 'a' ? 'votes_a' : option === 'b' ? 'votes_b' : 'votes_c';
-    const nextValue = poll[field] + 1;
-    const { error } = await supabase
-      .from('polls')
-      .update({ [field]: nextValue })
-      .eq('id', pollId);
-    if (!error) {
-      setPoll({ ...poll, [field]: nextValue });
-    }
-  };
-
-  const handleAddComment = async (
-    author_name: string,
-    city: string,
-    message: string
-  ) => {
-    const { data: inserted, error } = await supabase
-      .from('fan_comments')
-      .insert([{ author_name, city, message }])
-      .select()
-      .single();
-    if (!error && inserted) {
-      setComments((prev) => [inserted as FanComment, ...prev]);
-    }
-  };
-
-  const handleLikeComment = async (commentId: string) => {
-    const target = comments.find((c) => c.id === commentId);
-    if (!target) return;
-    const newLikes = target.likes + 1;
-    const { error } = await supabase
-      .from('fan_comments')
-      .update({ likes: newLikes })
-      .eq('id', commentId);
-    if (!error) {
-      setComments((prev) =>
-        prev.map((c) => (c.id === commentId ? { ...c, likes: newLikes } : c))
-      );
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col">
       <Header
@@ -222,11 +159,6 @@ export function App() {
         breakingArticles={breakingArticles}
         onOpenAdmin={() => setAdminOpen(true)}
         onOpenArticle={handleOpenArticle}
-        onScrollToFanMode={() =>
-          document
-            .getElementById('modo-torcedor')
-            ?.scrollIntoView({ behavior: 'smooth' })
-        }
       />
 
       <main className="flex-1">
@@ -333,16 +265,6 @@ export function App() {
           )}
         </section>
 
-        <TorcedorHub />
-
-        <FanModeSection
-          poll={poll}
-          onVote={handleVote}
-          comments={comments}
-          onAddComment={handleAddComment}
-          onLikeComment={handleLikeComment}
-        />
-
         <ChannelsSection />
       </main>
 
@@ -369,4 +291,5 @@ export function App() {
     </div>
   );
 }
+
 export default App;

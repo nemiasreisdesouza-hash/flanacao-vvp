@@ -11,7 +11,6 @@ interface HeaderProps {
   breakingArticles: Article[];
   onOpenAdmin: () => void;
   onOpenArticle: (article: Article) => void;
-  onScrollToFanMode: () => void;
 }
 
 export function Header({
@@ -22,7 +21,6 @@ export function Header({
   breakingArticles,
   onOpenAdmin,
   onOpenArticle,
-  onScrollToFanMode,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

@@ -8,9 +8,11 @@ export function Footer() {
         {/* Brand */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#cc0000] flex items-center justify-center font-display font-bold text-sm">
-              VVP
-            </div>
+            <img
+              src="/images/logo-flanacao-vvp.png"
+              alt="Fla Nação VVP"
+              className="w-11 h-11 rounded-full object-cover object-center border-2 border-red-500 shadow-lg shadow-red-900/40"
+            />
             <div>
               <div className="font-display text-xl font-bold uppercase">
                 Fla Nação <span className="text-red-500">VVP</span>

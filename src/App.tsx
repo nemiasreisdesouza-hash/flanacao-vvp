@@ -332,6 +332,8 @@ export function App() {
           )}
         </section>
 
+        <TorcedorHub />
+
         <FanModeSection
           poll={poll}
           onVote={handleVote}

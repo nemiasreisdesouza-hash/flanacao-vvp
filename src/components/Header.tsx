@@ -76,9 +76,11 @@ export function Header({
           }}
           className="flex items-center gap-3 shrink-0 cursor-pointer group"
         >
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#cc0000] to-black border-2 border-red-500 flex items-center justify-center font-display font-bold text-sm tracking-tighter shadow-lg shadow-red-900/40 group-hover:scale-105 transition">
-            VVP
-          </div>
+          <img
+            src="/images/logo-flanacao-vvp.png"
+            alt="Fla Nação VVP"
+            className="w-11 h-11 rounded-full object-cover object-center border-2 border-red-500 shadow-lg shadow-red-900/50 group-hover:scale-105 transition"
+          />
           <div className="text-left leading-tight">
             <div className="font-display font-bold text-lg sm:text-xl tracking-wide uppercase">
               Fla Nação <span className="text-[#ff2a2a]">VVP</span>

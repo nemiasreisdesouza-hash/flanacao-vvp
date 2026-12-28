@@ -1,13 +1,13 @@
 import { Clock, Eye, Heart, Play } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AdminDashboard } from './components/AdminDashboard';
+import { AdminDashboard, ArticleFormData } from './components/AdminDashboard';
 import { ArticleModal } from './components/ArticleModal';
 import { ChannelsSection } from './components/ChannelsSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { supabase } from './lib/supabase';
-import { Article, Category } from './types';
+import { Article, Category, Editor } from './types';
 
 function slugify(text: string): string {
   return (
@@ -24,6 +24,7 @@ function slugify(text: string): string {
 
 export function App() {
   const [articles, setArticles] = useState<Article[]>([]);
+  const [editors, setEditors] = useState<Editor[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [selectedCategory, setSelectedCategory] = useState<Category>('Todas');
@@ -33,12 +34,16 @@ export function App() {
 
   const fetchData = useCallback(async () => {
     setLoading(true);
-    const { data } = await supabase
-      .from('articles')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [artRes, edRes] = await Promise.all([
+      supabase
+        .from('articles')
+        .select('*')
+        .order('created_at', { ascending: false }),
+      supabase.from('editors').select('*').order('name', { ascending: true }),
+    ]);
 
-    if (data) setArticles(data as Article[]);
+    if (artRes.data) setArticles(artRes.data as Article[]);
+    if (edRes.data) setEditors(edRes.data as Editor[]);
     setLoading(false);
   }, []);
 
@@ -98,17 +103,7 @@ export function App() {
     );
   };
 
-  const handleAddArticle = async (data: {
-    title: string;
-    subtitle: string;
-    category: string;
-    content: string;
-    image_url: string;
-    author: string;
-    video_url: string;
-    featured: boolean;
-    breaking: boolean;
-  }) => {
+  const handleAddArticle = async (data: ArticleFormData) => {
     const { data: inserted, error } = await supabase
       .from('articles')
       .insert([
@@ -124,6 +119,48 @@ export function App() {
 
     if (!error && inserted) {
       setArticles((prev) => [inserted as Article, ...prev]);
+    }
+  };
+
+  const handleUpdateArticle = async (id: string, data: ArticleFormData) => {
+    const { data: updated, error } = await supabase
+      .from('articles')
+      .update({
+        ...data,
+        video_url: data.video_url || null,
+        subtitle: data.subtitle || null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (!error && updated) {
+      setArticles((prev) =>
+        prev.map((a) => (a.id === id ? (updated as Article) : a))
+      );
+    }
+  };
+
+  const handleAddEditor = async (name: string) => {
+    const { data: inserted, error } = await supabase
+      .from('editors')
+      .insert([{ name }])
+      .select()
+      .single();
+    if (!error && inserted) {
+      setEditors((prev) =>
+        [...prev, inserted as Editor].sort((a, b) =>
+          a.name.localeCompare(b.name)
+        )
+      );
+    }
+  };
+
+  const handleDeleteEditor = async (id: string) => {
+    const { error } = await supabase.from('editors').delete().eq('id', id);
+    if (!error) {
+      setEditors((prev) => prev.filter((e) => e.id !== id));
     }
   };
 
@@ -241,6 +278,9 @@ export function App() {
                           {article.subtitle}
                         </p>
                       )}
+                      <div className="text-[11px] text-neutral-400 mt-2">
+                        Por <span className="text-white font-medium">{article.author}</span>
+                      </div>
                     </div>
                     <div className="flex items-center justify-between pt-3 border-t border-neutral-800/80 text-xs text-neutral-500">
                       <span className="flex items-center gap-1">
@@ -281,10 +321,14 @@ export function App() {
       {adminOpen && (
         <AdminDashboard
           articles={articles}
+          editors={editors}
           onClose={() => setAdminOpen(false)}
           onAddArticle={handleAddArticle}
+          onUpdateArticle={handleUpdateArticle}
           onDeleteArticle={handleDeleteArticle}
           onToggleFeatured={handleToggleFeatured}
+          onAddEditor={handleAddEditor}
+          onDeleteEditor={handleDeleteEditor}
           onRefresh={fetchData}
         />
       )}

@@ -13,24 +13,24 @@ export function HeroBanner({
   onOpenArticle,
 }: HeroBannerProps) {
   return (
-    <section className="max-w-7xl mx-auto px-4 pt-5 pb-8 space-y-6">
+    <section className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-5 pb-6 sm:pb-8 space-y-4 sm:space-y-6">
       {/* Official Fla Nação VVP Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-red-900/60 shadow-2xl shadow-red-950/30 bg-black">
+      <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-red-900/60 shadow-2xl shadow-red-950/30 bg-black">
         <img
           src="/images/banner-flanacao-vvp.jpg"
           alt="Fla Nação VVP — Apuração com Responsabilidade"
-          className="w-full h-auto max-h-[240px] object-cover object-center"
+          className="w-full h-24 sm:h-48 lg:h-[240px] object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* Featured news grid */}
       {featuredArticle && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
           {/* Main Lead Story */}
           <article
             onClick={() => onOpenArticle(featuredArticle)}
-            className="lg:col-span-2 group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 hover:border-red-600/70 transition cursor-pointer min-h-[340px] sm:min-h-[400px] flex flex-col justify-end"
+            className="lg:col-span-2 group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 hover:border-red-600/70 transition cursor-pointer min-h-[270px] sm:min-h-[400px] flex flex-col justify-end"
           >
             <img
               src={
@@ -41,7 +41,7 @@ export function HeroBanner({
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-transparent" />
-            <div className="relative z-10 p-6 sm:p-8 space-y-3">
+            <div className="relative z-10 p-4 sm:p-8 space-y-2 sm:space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded bg-[#cc0000] text-white text-[11px] font-bold uppercase tracking-wider">
                   {featuredArticle.category}
@@ -52,7 +52,7 @@ export function HeroBanner({
                   </span>
                 )}
               </div>
-              <h1 className="font-display text-2xl sm:text-4xl font-bold leading-tight text-white group-hover:text-red-400 transition">
+              <h1 className="font-display text-xl sm:text-4xl font-bold leading-tight text-white group-hover:text-red-400 transition">
                 {featuredArticle.title}
               </h1>
               {featuredArticle.subtitle && (

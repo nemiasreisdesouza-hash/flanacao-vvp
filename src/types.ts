@@ -4,8 +4,7 @@ export type Category =
   | 'Mercado da Bola'
   | 'Bastidores'
   | 'Análises'
-  | 'Opinião'
-  | 'Jogos';
+  | 'Opinião';
 
 export interface Article {
   id: string;

@@ -218,7 +218,6 @@ export function AdminDashboard({
                       <option>Bastidores</option>
                       <option>Análises</option>
                       <option>Opinião</option>
-                      <option>Jogos</option>
                     </select>
                   </div>
                   <div>

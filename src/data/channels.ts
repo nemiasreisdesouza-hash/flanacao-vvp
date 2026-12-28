@@ -37,5 +37,4 @@ export const CATEGORIES = [
   'Bastidores',
   'Análises',
   'Opinião',
-  'Jogos',
 ] as const;

@@ -7,6 +7,7 @@ import { FanModeSection } from './components/FanModeSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
+import { TorcedorHub } from './components/TorcedorHub';
 import { supabase } from './lib/supabase';
 import { Article, Category, FanComment, Poll } from './types';
 

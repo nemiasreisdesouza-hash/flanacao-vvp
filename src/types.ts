@@ -46,3 +46,9 @@ export interface FanComment {
   likes: number;
   created_at: string;
 }
+
+export interface Editor {
+  id: string;
+  name: string;
+  created_at: string;
+}
